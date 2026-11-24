@@ -1,0 +1,86 @@
+class DNASequence:
+    def __init__(self, seq_id, sequence):
+        self.seq_id = seq_id              # Store ID
+        self.sequence = sequence.upper()  # Convert to uppercase
+
+    def is_valid(self):
+        if self.sequence == "":           # Check if empty
+            return False
+
+        for letter in self.sequence:      # Check each letter
+            if letter not in "ACGT":
+                return False
+
+        return True                       # Accept valid DNA
+    def count_bases(self):
+        counts={"A":0,"G":0,"C":0,"T":0}
+        for letter in self.sequence:
+            counts[letter]+=1
+        return counts
+    
+    def length(self):
+        return len(self.sequence)
+
+    def GC_percent(self):
+        counts= self.count_bases()
+        GC= counts["G"]+counts["C"]
+        return 100 * GC/ self.length()
+    
+class SequenceCollection:
+    def __init__(self):
+        self.sequences = {}
+
+    def add(self, seq_id, sequence):
+        if seq_id in self.sequences:
+            return False, "ID already exists."
+        new_seq = DNASequence(seq_id, sequence)
+        if not new_seq.is_valid():
+            return False, "Invalid sequence."
+        self.sequences[seq_id] = new_seq
+        return True, "Sequence added."
+    
+    def get(self, seq_id):
+        if seq_id in self.sequences:
+            return self.sequences[seq_id]
+        return None
+
+    def get_stats(self, seq_id):
+        seq = self.get(seq_id)
+        if seq is None:
+            return None
+        return {"length": seq.length(),
+                "counts": seq.count_bases(),
+                "GC_percent": seq.GC_percent(),}
+
+    
+s1 = DNASequence("seq1", "atgc")
+print("Sequence:",s1.sequence)    # expect ATGC
+print("Is sequence 1 Valid?:",s1.is_valid()) 
+print("Counts:",s1.count_bases()) 
+print("Length:",s1.length())
+
+s2 = DNASequence("seq2", "ATXG")
+print("Is sequence 2 Valid ? :" ,s2.is_valid())  
+
+s3 = DNASequence("seq3", "")
+print(f"The length of sequence 3 is {s3.length()}")
+
+s4= DNASequence("seq4","ATGC")
+print("Seq 4 is :", s4.sequence)
+print(f"The GC percentage of seq4 is {s4.gc_percent()} %")
+
+s5= DNASequence("seq5","AATT")
+print("Seq 5 is :",s5.sequence)
+print(f"The GC percentage of seq5 is {s5.gc_percent()} % ")
+
+s6= DNASequence("seq6","GGCC")
+print("Seq 6 is:", s6.sequence)
+print (f"The GC percentage of seq 6 is {s6.gc_percent()}")
+
+  
+    
+
+
+
+
+
