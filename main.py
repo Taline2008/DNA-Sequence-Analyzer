@@ -74,15 +74,15 @@ print(f"The length of sequence 3 is {s3.length()}")
 
 s4= DNASequence("seq4","ATGC")
 print("Seq 4 is :", s4.sequence)
-print(f"The GC percentage of seq4 is {s4.gc_percent()} %")
+print(f"The GC percentage of seq4 is {s4.GC_percent()} %")
 
 s5= DNASequence("seq5","AATT")
 print("Seq 5 is :",s5.sequence)
-print(f"The GC percentage of seq5 is {s5.gc_percent()} % ")
+print(f"The GC percentage of seq5 is {s5.GC_percent()} % ")
 
 s6= DNASequence("seq6","GGCC")
 print("Seq 6 is:", s6.sequence)
-print (f"The GC percentage of seq 6 is {s6.gc_percent()}")
+print (f"The GC percentage of seq 6 is {s6.GC_percent()}")
 
   
     
