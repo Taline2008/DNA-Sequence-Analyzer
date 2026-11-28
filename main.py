@@ -84,6 +84,21 @@ s6= DNASequence("seq6","GGCC")
 print("Seq 6 is:", s6.sequence)
 print (f"The GC percentage of seq 6 is {s6.GC_percent()}")
 
+# Feature 1 - Testing
+collection = SequenceCollection()
+
+# Test 1: Valid DNA and uppercase conversion
+print(collection.add("101", "atgc"))
+print(collection.get("101").sequence)
+
+# Test 2: Duplicate ID
+print(collection.add("101", "AAAA"))
+
+# Test 3: Invalid DNA
+print(collection.add("102", "ATGX"))
+
+# Test 4: Empty DNA
+print(collection.add("103", ""))
   
     
 
