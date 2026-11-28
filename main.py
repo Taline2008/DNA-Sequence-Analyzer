@@ -76,6 +76,22 @@ class SequenceCollection:
         return {"length": seq.length(),
                 "counts": seq.count_bases(),
                 "GC_percent": seq.GC_percent(),}
+    def find_pattern(self, pattern):
+        pattern = pattern.upper()
+        positions = []
+
+        if pattern == "":
+            return positions
+
+        for letter in pattern:
+            if letter not in "ACGT":
+                return positions
+
+        for i in range(len(self.sequence) - len(pattern) + 1):
+            if self.sequence[i:i + len(pattern)] == pattern:
+                positions.append(i)
+
+        return positions
 
     
     def save_sequences(self):
