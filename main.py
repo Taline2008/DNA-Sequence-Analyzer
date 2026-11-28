@@ -20,11 +20,14 @@ class DNASequence:
     
     def length(self):
         return len(self.sequence)
-
+        
     def GC_percent(self):
-        counts= self.count_bases()
-        GC= counts["G"]+counts["C"]
-        return 100 * GC/ self.length()
+        if self.length() == 0:
+            return 0.0
+
+        counts = self.count_bases()
+        GC = counts["G"] + counts["C"]
+        return 100 * GC / self.length()
     def find_pattern(self, pattern):
         pattern = pattern.upper()
         positions = []
@@ -76,23 +79,6 @@ class SequenceCollection:
         return {"length": seq.length(),
                 "counts": seq.count_bases(),
                 "GC_percent": seq.GC_percent(),}
-    def find_pattern(self, pattern):
-        pattern = pattern.upper()
-        positions = []
-
-        if pattern == "":
-            return positions
-
-        for letter in pattern:
-            if letter not in "ACGT":
-                return positions
-
-        for i in range(len(self.sequence) - len(pattern) + 1):
-            if self.sequence[i:i + len(pattern)] == pattern:
-                positions.append(i)
-
-        return positions
-
     
     def save_sequences(self):
         with open("sequences.txt", "w") as file:
