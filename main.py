@@ -25,6 +25,24 @@ class DNASequence:
         counts= self.count_bases()
         GC= counts["G"]+counts["C"]
         return 100 * GC/ self.length()
+        
+    def find_pattern(self, pattern):
+        pattern = pattern.upper()
+        positions = []
+
+        if pattern == "":
+            return positions
+
+        for letter in pattern:
+            if letter not in "ACGT":
+                return positions
+
+        for i in range(len(self.sequence) - len(pattern) + 1):
+            if self.sequence[i:i + len(pattern)] == pattern:
+                positions.append(i)
+
+        return positions
+
 
     def reverse_complement(self):
         complement={"A":"T","T":"A","C":"G","G":"C"}
@@ -91,7 +109,7 @@ print(f"The length of sequence 3 is {s3.length()}")
 
 s4= DNASequence("seq4","ATGC")
 print("Seq 4 is :", s4.sequence)
-print(f"The GC percentage of seq4 is {s4.GC_percent())} %")
+print(f"The GC percentage of seq4 is {s4.GC_percent()} %")
 
 s5= DNASequence("seq5","AATT")
 print("Seq 5 is :",s5.sequence)
