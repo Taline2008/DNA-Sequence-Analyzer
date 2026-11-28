@@ -25,6 +25,22 @@ class DNASequence:
         counts= self.count_bases()
         GC= counts["G"]+counts["C"]
         return 100 * GC/ self.length()
+    def find_pattern(self, pattern):
+        pattern = pattern.upper()
+        positions = []
+
+        if pattern == "":
+            return positions
+
+        for letter in pattern:
+            if letter not in "ACGT":
+                return positions
+
+        for i in range(len(self.sequence) - len(pattern) + 1):
+            if self.sequence[i:i + len(pattern)] == pattern:
+                positions.append(i)
+
+        return positions
     
 class SequenceCollection:
     def __init__(self):
