@@ -67,6 +67,39 @@ class SequenceCollection:
         return {"length": seq.length(),
                 "counts": seq.count_bases(),
                 "GC_percent": seq.GC_percent(),}
+    def find_pattern(self, pattern):
+        pattern = pattern.upper()
+        positions = []
+
+        if pattern == "":
+            return positions
+
+        for letter in pattern:
+            if letter not in "ACGT":
+                return positions
+
+        for i in range(len(self.sequence) - len(pattern) + 1):
+            if self.sequence[i:i + len(pattern)] == pattern:
+                positions.append(i)
+
+        return positions
+
+    
+    def save_sequences(self):
+        with open("sequences.txt", "w") as file:
+            for seq_id in self.sequences:
+                seq = self.sequences[seq_id]
+                file.write(seq_id + "," + seq.sequence + "\n")
+
+    def load_sequences(self):
+        try:
+            with open("sequences.txt", "r") as file:
+                for line in file:
+                    seq_id, sequence = line.strip().split(",")
+                    self.add(seq_id, sequence)
+        except FileNotFoundError:
+            print("No saved sequences found.")
+
 
     
 s1 = DNASequence("seq1", "atgc")
@@ -83,18 +116,50 @@ print(f"The length of sequence 3 is {s3.length()}")
 
 s4= DNASequence("seq4","ATGC")
 print("Seq 4 is :", s4.sequence)
-print(f"The GC percentage of seq4 is {s4.gc_percent()} %")
+print(f"The GC percentage of seq4 is {s4.GC_percent()} %")
 
 s5= DNASequence("seq5","AATT")
 print("Seq 5 is :",s5.sequence)
-print(f"The GC percentage of seq5 is {s5.gc_percent()} % ")
+print(f"The GC percentage of seq5 is {s5.GC_percent()} % ")
 
 s6= DNASequence("seq6","GGCC")
 print("Seq 6 is:", s6.sequence)
-print (f"The GC percentage of seq 6 is {s6.gc_percent()}")
+print (f"The GC percentage of seq 6 is {s6.GC_percent()}")
 
-  
-    
+# Feature 6 - Testing
+
+dna = DNASequence("test1", "atgc")
+
+print("Uppercase:", dna.sequence)  # Expected: ATGC
+print("Valid:", dna.is_valid())  # Expected: True
+print("Length:", dna.length())  # Expected: 4
+print("Base counts:", dna.count_bases())
+print("GC percentage:", dna.GC_percent())  # Expected: 50.0
+
+# Test invalid and empty sequences
+print("Invalid DNA:", DNASequence("test2", "ATXG").is_valid())
+print("Empty DNA:", DNASequence("test3", "").is_valid())
+
+# Test pattern searching
+dna2 = DNASequence("test4", "AAAA")
+print("Pattern positions:", dna2.find_pattern("AA"))
+
+# Test reverse complement
+print("Reverse complement:", dna.reverse_complement())
+
+# Test storing and duplicate IDs
+collection = SequenceCollection()
+print(collection.add("DNA1", "ATGC"))
+print(collection.add("DNA1", "GGCC"))
+
+# Test save and load
+collection.save_sequences()
+
+new_collection = SequenceCollection()
+new_collection.load_sequences()
+
+print("Loaded DNA:", new_collection.get("DNA1").sequence)
+
 
 
 
