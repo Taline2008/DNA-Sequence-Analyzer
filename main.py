@@ -25,7 +25,6 @@ class DNASequence:
         counts= self.count_bases()
         GC= counts["G"]+counts["C"]
         return 100 * GC/ self.length()
-        
     def find_pattern(self, pattern):
         pattern = pattern.upper()
         positions = []
@@ -42,14 +41,6 @@ class DNASequence:
                 positions.append(i)
 
         return positions
-
-
-    def reverse_complement(self):
-        complement={"A":"T","T":"A","C":"G","G":"C"}
-        result=""
-        for letter in reversed(self.sequence):
-            result+=complement[letter]
-        return result 
     
 class SequenceCollection:
     def __init__(self):
