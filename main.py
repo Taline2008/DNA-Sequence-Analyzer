@@ -135,8 +135,40 @@ s6= DNASequence("seq6","GGCC")
 print("Seq 6 is:", s6.sequence)
 print (f"The GC percentage of seq 6 is {s6.GC_percent()}")
 
-  
-    
+# Feature 6 - Testing
+
+dna = DNASequence("test1", "atgc")
+
+print("Uppercase:", dna.sequence)  # Expected: ATGC
+print("Valid:", dna.is_valid())  # Expected: True
+print("Length:", dna.length())  # Expected: 4
+print("Base counts:", dna.count_bases())
+print("GC percentage:", dna.GC_percent())  # Expected: 50.0
+
+# Test invalid and empty sequences
+print("Invalid DNA:", DNASequence("test2", "ATXG").is_valid())
+print("Empty DNA:", DNASequence("test3", "").is_valid())
+
+# Test pattern searching
+dna2 = DNASequence("test4", "AAAA")
+print("Pattern positions:", dna2.find_pattern("AA"))
+
+# Test reverse complement
+print("Reverse complement:", dna.reverse_complement())
+
+# Test storing and duplicate IDs
+collection = SequenceCollection()
+print(collection.add("DNA1", "ATGC"))
+print(collection.add("DNA1", "GGCC"))
+
+# Test save and load
+collection.save_sequences()
+
+new_collection = SequenceCollection()
+new_collection.load_sequences()
+
+print("Loaded DNA:", new_collection.get("DNA1").sequence)
+
 
 
 
