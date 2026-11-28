@@ -41,6 +41,15 @@ class DNASequence:
                 positions.append(i)
 
         return positions
+
+    def reverse_complement(self):
+        complement = {"A": "T", "T": "A", "C": "G", "G": "C"}
+        result = ""
+
+        for letter in self.sequence[::-1]:
+            result += complement[letter]
+
+        return result
     
 class SequenceCollection:
     def __init__(self):
