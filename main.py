@@ -155,7 +155,83 @@ new_collection.load_sequences()
 
 print("Loaded DNA:", new_collection.get("DNA1").sequence)
 
+#ConsoleMenu
 
+def menu():
+    collection = SequenceCollection()
+
+    while True:
+        print("\n===== DNA Sequence Analyzer =====")
+        print("1. Add DNA sequence")
+        print("2. Calculate sequence statistics")
+        print("3. Find DNA pattern")
+        print("4. Reverse complement")
+        print("5. Save sequences")
+        print("6. Load sequences")
+        print("7. Exit")
+
+        choice = input("Enter your choice: ")
+
+        # Option 1: Add a sequence
+        if choice == "1":
+            seq_id = input("Enter sequence ID: ")
+            sequence = input("Enter DNA sequence: ")
+            success, message = collection.add(seq_id, sequence)
+            print(message)
+
+        # Option 2: Calculate statistics
+        elif choice == "2":
+            seq_id = input("Enter sequence ID: ")
+            stats = collection.get_stats(seq_id)
+
+            if stats is None:
+                print("Sequence not found.")
+            else:
+                print("Length:", stats["length"])
+                print("Base counts:", stats["counts"])
+                print("GC percentage:", stats["GC_percent"], "%")
+
+        # Option 3: Find a pattern
+        elif choice == "3":
+            seq_id = input("Enter sequence ID: ")
+            seq = collection.get(seq_id)
+
+            if seq is None:
+                print("Sequence not found.")
+            else:
+                pattern = input("Enter DNA pattern: ")
+                print("Pattern positions:", seq.find_pattern(pattern))
+
+        # Option 4: Reverse complement
+        elif choice == "4":
+            seq_id = input("Enter sequence ID: ")
+            seq = collection.get(seq_id)
+
+            if seq is None:
+                print("Sequence not found.")
+            else:
+                print("Reverse complement:", seq.reverse_complement())
+
+        # Option 5: Save sequences
+        elif choice == "5":
+            collection.save_sequences()
+            print("Sequences saved successfully.")
+
+        # Option 6: Load sequences
+        elif choice == "6":
+            collection.load_sequences()
+
+        # Option 7: Exit
+        elif choice == "7":
+            print("Goodbye!")
+            break
+
+        # Invalid menu choice
+        else:
+            print("Invalid choice. Please try again.")
+
+
+menu()
 
 
 
